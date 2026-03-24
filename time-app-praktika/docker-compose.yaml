@@ -1,0 +1,45 @@
+
+#ключ version - лучше прописывать
+
+#все контейнеры которые связываем (2 докерфайла + mysql)
+#рестарт - перезапуск при поломке контейнера(всегда), билд - путь к файлу
+#в апи указываем порт из файла во фронтенде первый порт берем из головы
+#в mysql используем image взамен build (не помню почему)
+# в environment берем названия не помню откуда и данные пароли и тд и тп из файла
+#volumes  - тома
+
+
+# volumes:
+  # mysql_data: (хз для чего но оно надо)
+
+#localhost - виртуальная машина которая отправляет запрос сама к себе
+
+version: "3"
+
+services:
+  api:
+    restart: always
+    build: ./api
+    ports:
+     - "5555:5000"
+  frontend:
+    restart: always
+    build: ./frontend
+    ports:
+     - "9816:8954"
+  mysql:
+    restart: always
+    image: mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: time_db
+    volumes:
+      - mysql_data_p3:/var/lib/mysql
+  adminer:
+    restart: always
+    image: adminer
+    ports:
+      - "6666:8080"
+
+volumes:
+  mysql_data_p3:
